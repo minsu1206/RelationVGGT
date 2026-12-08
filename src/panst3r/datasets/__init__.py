@@ -1,0 +1,1 @@
+from .scannetpp_rel_mv import ScanNetppRelationMV

@@ -1,0 +1,22 @@
+# data, checkpoints and run outputs
+data/
+checkpoints/
+outputs*/
+out/
+out_*
+runs/
+wandb/
+*.pth
+*.ply
+*.log
+
+# Python
+*.pyc
+__pycache__/
+*.egg-info
+build/
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.DS_Store

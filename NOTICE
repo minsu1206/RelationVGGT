@@ -1,0 +1,106 @@
+RelationVGGT Notice of acknowledgements:
+
+Portions of the Materials may utilize the following subcomponents or dependencies with separate copyright notices and license terms, the use of which is hereby acknowledged:
+
+
+------------------------------------------------------------------------
+PART 1: SEE NOTICES BELOW WITH RESPECT TO SOFTWARE FILES:
+------------------------------------------------------------------------
+
+(1.A) This software:
+    - mask2former/modeling/transformer_decoder/mask2former_transformer_decoder.py
+    - mask2former/modeling/matcher.py
+that is available here:
+    https://github.com/facebookresearch/Mask2Former
+under these conditions (MIT License):
+    https://github.com/facebookresearch/Mask2Former/blob/main/LICENSE
+is being redistributed in a modified form under the same terms and conditions here:
+    - src/panst3r/model/mask_transformer.py
+    - src/panst3r/model/custom_mask_transformer.py
+    - src/panst3r/criterion/matcher.py
+
+(1.B) This software:
+    - PanSt3R (the whole repository)
+that is available here:
+    https://github.com/naver/panst3r
+under these conditions (PanSt3R Non-Commercial License):
+    https://github.com/naver/panst3r/blob/main/LICENSE
+is being redistributed in a modified form under the same terms and conditions (see LICENSE) here:
+    - the files of this repository not listed elsewhere in this PART 1
+
+(1.C) This software:
+    - pi3/models, pi3/pipe, pi3/utils
+that is available here:
+    https://github.com/yyfz/Pi3
+under these conditions (BSD 3-Clause License, Copyright (c) 2025, the authors):
+    https://github.com/yyfz/Pi3/blob/main/LICENSE
+    (copy: third_party_licenses/Pi3_LICENSE.txt)
+is being redistributed in a modified form under the same terms and conditions here:
+    - src/panst3r/model/pi3/ (except src/panst3r/model/pi3/models/dinov2/)
+
+(1.D) This software:
+    - dinov2/hub, dinov2/layers
+that is available here:
+    https://github.com/facebookresearch/dinov2
+under these conditions (Apache License Version 2.0):
+    https://github.com/facebookresearch/dinov2/blob/main/LICENSE
+    (copy: third_party_licenses/DINOv2_LICENSE.txt)
+is being redistributed under the same terms and conditions here:
+    - src/panst3r/model/pi3/models/dinov2/
+
+(1.E) This software:
+    - dinov3/layers, dinov3/utils
+that is available here:
+    https://github.com/facebookresearch/dinov3
+under these conditions (DINOv3 License):
+    https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md
+    (copy: third_party_licenses/DINOv3_LICENSE.md)
+is being redistributed under the same terms and conditions here:
+    - src/panst3r/model/dinov3/
+
+(1.F) This software:
+    - vggt/heads/dpt_head.py
+that is available here:
+    https://github.com/facebookresearch/vggt
+under these conditions (VGGT License):
+    https://github.com/facebookresearch/vggt/blob/main/LICENSE.txt
+    (copy: third_party_licenses/VGGT_LICENSE.txt)
+is being redistributed in a modified form under the same terms and conditions here:
+    - src/panst3r/model/upscalers/dpt.py
+
+
+---------------------------------------------------
+PART 2: SEE NOTICES BELOW WITH RESPECT TO DATASETS:
+---------------------------------------------------
+
+The datasets listed in this PART 2, which are not being distributed with the Materials, are available under the following terms, which as applicable also apply to the use of checkpoints distributed with the Materials that are trained using such datasets (i.e., any use of checkpoints derived from such datasets are subject, as applicable, to any additional terms and conditions of the corresponding dataset license in addition to the terms and conditions of the License to the Materials):
+
+(2.A) ScanNet++V2: see https://kaldir.vc.in.tum.de/scannetpp/
+made available under the following license: https://kaldir.vc.in.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf
+
+(2.B) Replica: see https://github.com/facebookresearch/Replica-Dataset
+made available under the following license: https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE
+
+(2.C) LERF: see https://www.lerf.io/
+
+------------------------------------------------------
+PART 3: SEE NOTICES BELOW WITH RESPECT TO MODEL FILES:
+------------------------------------------------------
+
+Portions of the Materials include models derived from the following model(s) that are available under the following terms, which as applicable also apply to the use of models distributed with the Materials (i.e., any use of derived models derived, as applicable, to any additional terms and conditions of the corresponding model license in addition to the terms and conditions of the License to the Materials):
+
+(3.A) dinov2-large: see https://huggingface.co/facebook/dinov2-large
+made available under the following license (Apache License Version 2.0): 
+https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md
+
+(3.B) siglip-base-patch16-224: see https://huggingface.co/google/siglip-base-patch16-224
+made available under the following license (Apache License Version 2.0): 
+https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md
+
+(3.C) Pi3X: see https://huggingface.co/yyfz233/Pi3X
+made available under the following license (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+(3.D) jina-embeddings-v3: see https://huggingface.co/jinaai/jina-embeddings-v3
+made available under the following license (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/

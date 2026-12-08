@@ -1,0 +1,117 @@
+# Ablation: Pi3X features only (no DINOv2).
+# Settings are those of the run reported in the paper.
+# Note: uses the original self-attention key mask (sa_kv_mode: current), as in the paper ablations.
+_chkpt: null
+close_vocab: true
+run_name: ablation_no_dino
+model:
+  input_feat_priors: [3d]
+  vggt_encoder: {_target_: Pi3XEncoder}
+  dino_encoder: {_target_: DinoV2Encoder}
+  relation_decoder:
+    _target_: RelationDecoder
+    attn_mode: ca-sa
+    hidden_dim: 384
+    dec_layers: 12
+    num_heads: 6
+    ff_dim: 1536
+    input_mixer:
+      _target_: InputMixer
+      img_size: [512, 512]
+      patch_size: 16
+      in_dim: 2048
+      hidden_dim: 384
+      num_heads: 6
+      num_layers: 3
+      ff_dim_mult: 4
+    upscaler:
+      _target_: DPTHead
+      dim_in: 384
+      patch_size: 14
+      features: 384
+      out_channels: [96, 192, 384, 384]
+      intermediate_layer_idx: [4, 7, 10, -1]
+      feature_only: true
+      pos_embed: false
+      output_dim: 1024
+    label_mode: semantic
+    close_vocab: ${close_vocab}
+    text_encoder: siglip
+    masking_type: max_pool
+    sa_kv_mode: current
+_num_views: 6
+_seed: 777
+data:
+  dataset: [ScanNetppRelationMV]
+  test_dataset: [ScanNetppRelationMV]
+  ScanNetppRelationMV: {train_root: '${_data_root}', trainsplit: train, test_root: '${_data_root}', testsplit: test, close_vocab: '${close_vocab}',
+    scene_subdir: full0406, image_subdir: semantics_2d/undistorted, parsed_edges_path: parsed_edges_postprocessed_v3_augment_fill_gpt5.2_r4.json}
+  train_options:
+    resolution:
+    - [518, 336]
+    mask_merging: true
+    merge_loose: true
+    shared_view_least_n: 2
+    n_src: 1
+    n_tgt: 4
+    loose_least_n: 3
+    sampling_temperature: 7
+    rare_predicate_filter: true
+  test_options:
+    resolution:
+    - [518, 336]
+    mask_merging: true
+    merge_loose: true
+    shared_view_least_n: 2
+    n_src: 1
+    n_tgt: 4
+    loose_least_n: 3
+    sampling_temperature: 10
+training:
+  criterion:
+    _target_: RelationLoss
+    loss_funcs: [multi-sigmoid-focal, multi-dice]
+    close_vocab: ${close_vocab}
+    num_points: -1
+    downsample: true
+    focal_alpha: 0.75
+    focal_gamma: 1.5
+  max_num_views: ${_num_views}
+  min_num_views: 2
+  chkpt: ${_chkpt}
+  seed: ${_seed}
+  batch_size: 7
+  accum_iter: 1
+  epochs: 200
+  weight_decay: 0.05
+  lr: 0.0001
+  blr: 0.00015
+  min_lr: 1e-6
+  warmup_epochs: 5
+  warmup_lr: 0
+  amp: false
+  use_memory_efficient_attention: true
+  disable_cudnn_benchmark: false
+  disable_tf32: false
+  num_workers: 8
+  keep_freq: 25
+  print_freq: 10
+  max_batch_size: null
+  output_dir: ./outputs/${run_name}
+  logger: tensorboard
+  eval_every: 50
+  nodist: true
+  dist_url: null
+  scheduler: CosineLR
+  clip_grad: 1.0
+  bf16: true
+metric:
+  _target_: MetricEvaluator
+  metric_names: [mIOU, accuracy]
+  threshold: 0.2
+exp: {run_name: '${run_name}', run_id: null, resume: true, exp_dir: '${training.output_dir}'}
+_data_root: ./data/scannetpp_processed
+hydra:
+  job: {chdir: false}
+  run: {dir: '${hydra:sweep.dir}'}
+  sweep: {dir: '${exp.exp_dir}', subdir: '${hydra.seed}'}

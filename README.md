@@ -62,24 +62,20 @@ The pretrained backbones are downloaded from the Hugging Face Hub on first use:
 The checkpoints hold only the trained relation decoder (208 MB each); the frozen backbones are loaded
 from their original sources.
 
-| Checkpoint | Description | mIoU | mAcc@0.25 | mAcc@0.5 |
+| Checkpoint | Replica | LERF | ScanNet++ | Average |
 |---|---|---|---|---|
-| `relationvggt_best.pth` | epoch 120, best on the benchmark | 40.5 | 60.2 | 43.0 |
-| `relationvggt_reproduce.pth` | epoch 195, same schedule as the paper | 39.1 | 57.3 | 41.4 |
-| *paper* | numbers reported in the paper | 38.2 | 54.9 | 37.9 |
+| `relationvggt_best.pth` (epoch 120, best on the benchmark) | 0.450 / 0.640 | 0.298 / 0.452 | 0.466 / 0.714 | 0.405 / 0.602 |
+| `relationvggt_reproduce.pth` (epoch 195, same schedule as the paper) | 0.428 / 0.598 | 0.282 / 0.424 | 0.462 / 0.696 | 0.391 / 0.573 |
+| *paper* | 0.446 / 0.640 | 0.254 / 0.332 | 0.445 / 0.675 | 0.382 / 0.549 |
 
-Per-dataset results (mIoU / mAcc@0.25 / mAcc@0.5):
-
-| Checkpoint | LERF | Replica | ScanNet++ |
-|---|---|---|---|
-| `relationvggt_best.pth` | 29.8 / 45.2 / 31.3 | 45.0 / 64.0 / 48.5 | 46.6 / 71.4 / 49.3 |
-| `relationvggt_reproduce.pth` | 28.2 / 42.4 / 30.9 | 42.8 / 59.8 / 44.6 | 46.2 / 69.6 / 48.6 |
+Each cell is mIoU / mAcc as in the paper, where mAcc is the fraction of queries with IoU above 0.25.
+With an IoU threshold of 0.5, the average mAcc is 0.430 (`best`), 0.414 (`reproduce`) and 0.379 (paper model).
 
 Both checkpoints come from one training run of `configs/relationvggt.yaml` (seed 777). Compared with
 the model in the paper, the released code makes one change to the self-attention key mask
 (`sa_kv_mode: open`): the subject mask restricts the keys of the reference view only, and the other
 views are left unmasked. Set `sa_kv_mode: current` to get the behaviour used for the paper. A second
-seed (1234) gives 38.6 mIoU at epoch 195 and 40.4 at epoch 120.
+seed (1234) gives an average mIoU of 0.386 at epoch 195 and 0.404 at epoch 120.
 
 Download them from the [Hugging Face Hub](https://huggingface.co/minsu1206/RelationVGGT) into `checkpoints/`:
 
@@ -121,17 +117,17 @@ python tools/export_checkpoint.py outputs/<run_name>/checkpoint-195.pth my_model
 
 The configs of the ablations in the paper are in `configs/ablation/`:
 
-| Config | Ablation |
+| Config | Ablation (name in the paper) |
 |---|---|
-| `attn_ca.yaml` | cross-attention only |
-| `attn_alternating.yaml` | alternating attention |
-| `no_dino.yaml` | without DINOv2 features |
-| `no_vggt.yaml` | without geometry-backbone features |
-| `pointmap_embed.yaml` | point-map embedding as input |
+| `pointmap_embed.yaml` | Input features: Pointmap PE + DINOv2 |
+| `no_dino.yaml` | Input features: Pi3 only |
+| `no_vggt.yaml` | Input features: DINOv2 only |
+| `attn_ca.yaml` | Relation transformer: cross-attention only |
+| `attn_alternating.yaml` | Relation transformer: alternating attention (VGGT) |
+| `hard_select.yaml` | Training objective: single-label focal loss |
+| `no_postprocess.yaml` | Annotation pipeline: w/o geometric edge filtering |
+| `no_llm_rephrase.yaml` | Annotation pipeline: w/o LLM rephrasing of the relations |
 | `mvggt.yaml` | MVGGT-style decoder (train with `train_mvggt.py`, evaluate with `eval_benchmark_mvggt.py`) |
-| `hard_select.yaml` | `hard_select: true` when sampling training relations |
-| `no_llm_rephrase.yaml` | training annotations without LLM rephrasing |
-| `no_postprocess.yaml` | training annotations without post-processing |
 
 ```bash
 torchrun --nproc_per_node=4 train.py --config-path configs/ablation --config-name attn_ca run_name=abl_attn_ca

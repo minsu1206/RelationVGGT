@@ -54,12 +54,12 @@ Notes on exactness:
 - ScanNet++ and LERF images are restored bit-exactly, except three LERF views
   (`waldo_kitchen/pair_7`, targets 5-7) that we had stored at another resolution; they are replaced by
   the original LERF frames, with the masks resampled. This does not change the results
-  (LERF mIoU 29.83 -> 29.82 for `relationvggt_best.pth`).
+  (LERF mIoU 0.2983 -> 0.2982 for `relationvggt_best.pth`).
 - For Replica, the numbers in the README were computed on the nerfstudio-format frames, which are
   JPEG re-encodings of the NICE-SLAM frames (mean absolute difference of about 1 gray level). With the
-  NICE-SLAM frames the Replica results change slightly: mIoU 44.98 -> 45.20 for
-  `relationvggt_best.pth` and 42.84 -> 42.69 for `relationvggt_reproduce.pth`
-  (overall 40.48 -> 40.55 and 39.08 -> 39.03).
+  NICE-SLAM frames the Replica results change slightly: mIoU 0.4498 -> 0.4520 for
+  `relationvggt_best.pth` and 0.4284 -> 0.4269 for `relationvggt_reproduce.pth`
+  (average 0.4048 -> 0.4055 and 0.3908 -> 0.3903).
 
 ## Training data
 
